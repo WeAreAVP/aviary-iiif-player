@@ -1,6 +1,5 @@
 const path = require('path');
 const { merge } = require('webpack-merge');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const common = require('./common');
 const TerserPlugin = require('terser-webpack-plugin');
 const { webpack } = require('webpack');
@@ -12,7 +11,8 @@ module.exports = merge(common, {
         publicPath: './',
         path: path.resolve('dist'),
         chunkFilename: 'vendor-[id]-[contenthash].js',
-        libraryTarget: "commonjs2"
+        libraryTarget: "commonjs2",
+        clean: true
     },
     resolve: {
         extensions: ["*", ".js", ".jsx"],
@@ -76,7 +76,6 @@ module.exports = merge(common, {
       },
 
     plugins: [
-        new CleanWebpackPlugin(),
 
     ]
 });
